@@ -37,6 +37,7 @@ VERSION     # SDK tag
 | `libkernel.lib`    | Xbox kernel (xboxkrnl) import library — **every title links this last** |
 | `libc.lib`         | C runtime (picolibc, C17/C23) + Xbox HAL |
 | `libcpp.lib`       | C++ runtime (libc++ / libc++abi / DWARF unwinder) |
+| `libcppnothrow.lib` | XDK `operator new`/`delete` (NULL on failure), linked ahead of `libcpp` for titles built without C++ exceptions |
 | `libxapi.lib`      | Xbox application API: XInput, memory units, fibers, files, TLS, … |
 | `libd3d8.lib`      | Direct3D 8 — NV2A GPU driver |
 | `libd3dx8.lib`     | D3DX8 helpers: math, textures, mesh, `.X` files |
