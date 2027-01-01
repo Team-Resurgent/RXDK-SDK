@@ -419,7 +419,8 @@ _END_STD_C
 
 /* Xbox: Microsoft CRT names from RXDK's libc, where Microsoft declares them.
  * Spellings without the leading underscore are the same functions. */
-#ifdef _WIN32
+/* C++ titles compile with _WIN32 undefined (for libc++), so _XBOX too. */
+#if defined(_WIN32) || defined(_XBOX)
 #include <sys/cdefs.h>
 #define __need_size_t
 #define __need_wchar_t
