@@ -78,7 +78,7 @@ typedef struct {
 
 #ifndef __compar_fn_t_defined
 #define __compar_fn_t_defined
-typedef int (*__compar_fn_t)(const void *, const void *);
+typedef int (__picolibc_cc *__compar_fn_t)(const void *, const void *);
 #endif
 
 #define EXIT_FAILURE 1
@@ -114,9 +114,9 @@ int        arc4random_fork_detect(void) __picolibc_export;
 void       arc4random_abort(void) __picolibc_export;
 #endif
 #if __ISO_C_VISIBLE >= 2011
-int at_quick_exit(void (*)(void)) __picolibc_export;
+int at_quick_exit(void (__picolibc_cc *)(void)) __picolibc_export;
 #endif
-int    atexit(void (*__func)(void)) __picolibc_export;
+int    atexit(void (__picolibc_cc *__func)(void)) __picolibc_export;
 double atof(const char *__nptr) __picolibc_export;
 #if __MISC_VISIBLE
 float atoff(const char *__nptr) __picolibc_export;
@@ -151,11 +151,11 @@ void free_aligned_sized(void *__ptr, size_t __alignment, size_t __size)
 #endif
 char           *getenv(const char *__string) __picolibc_export;
 #if __GNU_VISIBLE
-extern __picolibc_export char **__argv;
+extern __picolibc_export_data char **__argv;
 char                           *secure_getenv(const char *__string) __picolibc_export;
 #endif
 #if __POSIX_VISIBLE >= 200809
-extern __picolibc_export char *suboptarg; /* getsubopt(3) external variable */
+extern __picolibc_export_data char *suboptarg; /* getsubopt(3) external variable */
 int                            getsubopt(char **, char                            *const *, char **) __picolibc_export;
 #endif
 #if __XSI_VISIBLE >= 500
@@ -238,15 +238,15 @@ void qsort(void *__base, size_t __nmemb, size_t __size, __compar_fn_t _compar) _
    invoke the underlying function, but that requires gcc support. */
 #if __GNU_VISIBLE
 void qsort_r(void *__base, size_t __nmemb, size_t __size,
-             int (*_compar)(const void *, const void *, void *), void *__thunk) __picolibc_export;
+             int (__picolibc_cc *_compar)(const void *, const void *, void *), void *__thunk) __picolibc_export;
 #elif __BSD_VISIBLE
 #ifdef __GNUC__
 void qsort_r(void *__base, size_t __nmemb, size_t __size, void *__thunk,
-             int (*_compar)(void *, const void *,
+             int (__picolibc_cc *_compar)(void *, const void *,
                             const void *)) __asm__(__ASMNAME("__bsd_qsort_r")) __picolibc_export;
 #else
 void __bsd_qsort_r(void *__base, size_t __nmemb, size_t __size, void *__thunk,
-                   int (*_compar)(void *, const void *, const void *)) __picolibc_export;
+                   int (__picolibc_cc *_compar)(void *, const void *, const void *)) __picolibc_export;
 #define qsort_r __bsd_qsort_r
 #endif
 #endif
@@ -361,7 +361,7 @@ __malloc_like __warn_unused_result __alloc_size(1) __nothrow __picolibc_export;
 char *l64a(long __input) __picolibc_export;
 #endif
 #if __MISC_VISIBLE
-int on_exit(void (*__func)(int, void *), void *__arg) __picolibc_export;
+int on_exit(void (__picolibc_cc *__func)(int, void *), void *__arg) __picolibc_export;
 #endif
 
 /* XSI Legacy option group */
@@ -437,6 +437,121 @@ _END_STD_C
 
 #if __SSP_FORTIFY_LEVEL > 0
 #include <ssp/stdlib.h>
+#endif
+
+/* Xbox: Microsoft CRT names from RXDK's libc, where Microsoft declares them.
+ * Spellings without the leading underscore are the same functions. */
+#ifdef _WIN32
+#include <sys/cdefs.h>
+#define __need_size_t
+#define __need_wchar_t
+#define __need_wint_t
+#include <stddef.h>
+#include <stdint.h>
+#define __need___va_list
+#include <stdarg.h>
+#include <sys/_types.h>
+_BEGIN_STD_C
+#ifndef _abs64
+long long _abs64(long long) __picolibc_export;
+#endif
+#ifndef _atoi64
+long long _atoi64(const char *) __picolibc_export;
+#endif
+#ifndef _gcvt
+char *_gcvt(double, int, char *) __picolibc_export;
+#endif
+#ifndef _i64toa
+char *_i64toa(long long, char *, int) __picolibc_export;
+#endif
+#ifndef _itoa
+char *_itoa(int, char *, int) __picolibc_export;
+#endif
+#ifndef _itoa_s
+int _itoa_s(int, char *, size_t, int) __picolibc_export;
+#endif
+#ifndef _ltoa
+char *_ltoa(long, char *, int) __picolibc_export;
+#endif
+#ifndef _ui64toa
+char *_ui64toa(unsigned long long, char *, int) __picolibc_export;
+#endif
+#ifndef _ui64toa_s
+int _ui64toa_s(unsigned long long, char *, size_t, int) __picolibc_export;
+#endif
+#ifndef _ultoa
+char *_ultoa(unsigned long, char *, int) __picolibc_export;
+#endif
+#ifndef _i64tow
+wchar_t *_i64tow(long long, wchar_t *, int) __picolibc_export;
+#endif
+#ifndef _itow_s
+int _itow_s(int, wchar_t *, size_t, int) __picolibc_export;
+#endif
+#ifndef _ltow
+wchar_t *_ltow(long, wchar_t *, int) __picolibc_export;
+#endif
+#ifndef _ui64tow
+wchar_t *_ui64tow(unsigned long long, wchar_t *, int) __picolibc_export;
+#endif
+#ifndef _ultow
+wchar_t *_ultow(unsigned long, wchar_t *, int) __picolibc_export;
+#endif
+#ifndef _ultow_s
+int _ultow_s(unsigned long, wchar_t *, size_t, int) __picolibc_export;
+#endif
+#ifndef _strtoi64
+long long _strtoi64(const char *, char **, int) __picolibc_export;
+#endif
+#ifndef _strtoui64
+unsigned long long _strtoui64(const char *, char **, int) __picolibc_export;
+#endif
+#ifndef _wcstoi64
+long long _wcstoi64(const wchar_t *, wchar_t **, int) __picolibc_export;
+#endif
+#ifndef _wcstoui64
+unsigned long long _wcstoui64(const wchar_t *, wchar_t **, int) __picolibc_export;
+#endif
+#ifndef _wtof
+double _wtof(const wchar_t *) __picolibc_export;
+#endif
+#ifndef _wtoi
+int _wtoi(const wchar_t *) __picolibc_export;
+#endif
+#ifndef _wtoi64
+long long _wtoi64(const wchar_t *) __picolibc_export;
+#endif
+#ifndef _wtol
+long _wtol(const wchar_t *) __picolibc_export;
+#endif
+#ifndef qsort_s
+void qsort_s(void *, size_t, size_t, int (__picolibc_cc *)(void *, const void *, const void *), void *) __picolibc_export;
+#endif
+#ifndef rand_s
+int rand_s(unsigned int *) __picolibc_export;
+#endif
+#ifndef _swab
+void _swab(char *, char *, int) __picolibc_export;
+#endif
+#ifndef _mbstrlen
+size_t _mbstrlen(const char *) __picolibc_export;
+#endif
+#ifndef _wsplitpath
+void _wsplitpath(const wchar_t *, wchar_t *, wchar_t *, wchar_t *, wchar_t *) __picolibc_export;
+#endif
+#ifndef _aligned_malloc
+void *_aligned_malloc(size_t, size_t) __picolibc_export;
+#endif
+#ifndef _aligned_free
+void _aligned_free(void *) __picolibc_export;
+#endif
+#ifndef ltoa
+char *ltoa(long, char *, int) __picolibc_export;
+#endif
+#ifndef ultoa
+char *ultoa(unsigned long, char *, int) __picolibc_export;
+#endif
+_END_STD_C
 #endif
 
 #endif /* _STDLIB_H_ */

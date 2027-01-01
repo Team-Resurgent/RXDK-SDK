@@ -40,7 +40,7 @@
 
 _BEGIN_STD_C
 
-unsigned long getauxval(unsigned long type);
+unsigned long getauxval(unsigned long type) __picolibc_export;
 
 #define AT_HWCAP  16
 #define AT_HWCAP2 26

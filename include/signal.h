@@ -44,7 +44,7 @@ _BEGIN_STD_C
 
 typedef int  sig_atomic_t; /* Atomic entity type (ANSI) */
 
-typedef void (*_sig_func_ptr)(int);
+typedef void (__picolibc_cc *_sig_func_ptr)(int);
 
 #define SIG_DFL ((_sig_func_ptr)0)    /* Default action */
 #define SIG_IGN ((_sig_func_ptr)1)    /* Ignore action */
@@ -93,7 +93,7 @@ typedef struct {
     union sigval si_value;  /* Signal value */
 } siginfo_t;
 
-typedef void (*_sig_action_ptr)(int, siginfo_t *, void *);
+typedef void (__picolibc_cc *_sig_action_ptr)(int, siginfo_t *, void *);
 
 /*
  * Possible values for sa_flags in sigaction below.
@@ -109,8 +109,8 @@ typedef void (*_sig_action_ptr)(int, siginfo_t *, void *);
 
 struct sigaction {
     union {
-        void (*sa_handler)(int);
-        void (*sa_sigaction)(int, siginfo_t *, void *);
+        void (__picolibc_cc *sa_handler)(int);
+        void (__picolibc_cc *sa_sigaction)(int, siginfo_t *, void *);
     };
     sigset_t sa_mask;
     int      sa_flags;
@@ -158,7 +158,7 @@ struct sigevent {
     int          sigev_notify; /* Notification type */
     int          sigev_signo;  /* Signal number */
     union sigval sigev_value;  /* Signal value */
-    void         (*sigev_notify_function)(union sigval);
+    void         (__picolibc_cc *sigev_notify_function)(union sigval);
     /* Notification function */
     void        *sigev_notify_attributes; /* Notification Attributes */
 };

@@ -159,35 +159,35 @@ struct stat {
 #define S_ISLNK(m)  (((m) & S_IFMT) == S_IFLNK)
 #define S_ISSOCK(m) (((m) & S_IFMT) == S_IFSOCK)
 
-int    chmod(const char *__path, mode_t __mode);
-int    fchmod(int __fd, mode_t __mode);
-int    fstat(int __fd, struct stat *__sbuf);
-int    mkdir(const char *_path, mode_t __mode);
-int    mkfifo(const char *__path, mode_t __mode);
-int    stat(const char    *__restrict __path, struct stat    *__restrict __sbuf);
-mode_t umask(mode_t __mask);
+int    chmod(const char *__path, mode_t __mode) __picolibc_export;
+int    fchmod(int __fd, mode_t __mode) __picolibc_export;
+int    fstat(int __fd, struct stat *__sbuf) __picolibc_export;
+int    mkdir(const char *_path, mode_t __mode) __picolibc_export;
+int    mkfifo(const char *__path, mode_t __mode) __picolibc_export;
+int    stat(const char    *__restrict __path, struct stat    *__restrict __sbuf) __picolibc_export;
+mode_t umask(mode_t __mask) __picolibc_export;
 
 #if defined(__SPU__) || defined(__rtems__) || defined(__CYGWIN__) || __POSIX_VISIBLE >= 200112L \
     || defined(__BSD_VISIBLE) || (_XOPEN_SOURCE - 0) >= 500
-int lstat(const char * __restrict __path, struct stat * __restrict __buf);
+int lstat(const char * __restrict __path, struct stat * __restrict __buf) __picolibc_export;
 #endif
 
 #if defined(__SPU__) || defined(__rtems__) || defined(__CYGWIN__) || defined(__BSD_VISIBLE) \
     || (_XOPEN_SOURCE - 0) >= 500 || __SVID_VISIBLE
-int mknod(const char *__path, mode_t __mode, dev_t __dev);
+int mknod(const char *__path, mode_t __mode, dev_t __dev) __picolibc_export;
 #endif
 
 #if __ATFILE_VISIBLE
-int fchmodat(int, const char *, mode_t, int);
-int fstatat(int, const char * __restrict, struct stat * __restrict, int);
-int mkdirat(int, const char *, mode_t);
-int mkfifoat(int, const char *, mode_t);
-int mknodat(int, const char *, mode_t, dev_t);
-int utimensat(int, const char *, const struct timespec[2], int);
+int fchmodat(int, const char *, mode_t, int) __picolibc_export;
+int fstatat(int, const char * __restrict, struct stat * __restrict, int) __picolibc_export;
+int mkdirat(int, const char *, mode_t) __picolibc_export;
+int mkfifoat(int, const char *, mode_t) __picolibc_export;
+int mknodat(int, const char *, mode_t, dev_t) __picolibc_export;
+int utimensat(int, const char *, const struct timespec[2], int) __picolibc_export;
 #endif
 
 #if __POSIX_VISIBLE >= 200809
-int futimens(int, const struct timespec[2]);
+int futimens(int, const struct timespec[2]) __picolibc_export;
 #endif
 
 _END_STD_C

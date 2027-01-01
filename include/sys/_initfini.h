@@ -52,8 +52,8 @@ extern void _init(void) __weak;
 extern void _fini(void) __weak;
 #endif
 
-void __libc_init_array(void);
+void __libc_init_array(void) __picolibc_export;
 
-void __libc_fini_array(void);
+void __libc_fini_array(void) __picolibc_export;
 
 #endif /* __INITFINI_H_ */

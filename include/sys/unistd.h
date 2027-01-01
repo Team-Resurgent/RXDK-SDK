@@ -229,7 +229,7 @@ long pathconf(const char *__path, int __name) __picolibc_export;
 long __fallback_pathconf(const char *__path, int __name) __picolibc_export;
 int  pause(void) __picolibc_export;
 #if __POSIX_VISIBLE >= 199506
-int pthread_atfork(void (*)(void), void (*)(void), void (*)(void)) __picolibc_export;
+int pthread_atfork(void (__picolibc_cc *)(void), void (__picolibc_cc *)(void), void (__picolibc_cc *)(void)) __picolibc_export;
 #endif
 int pipe(int __fildes[2]) __picolibc_export;
 #if __GNU_VISIBLE
@@ -298,12 +298,12 @@ int vhangup(void) __picolibc_export;
 #endif
 ssize_t                        write(int __fd, const void *__buf, size_t __nbyte) __picolibc_export;
 
-extern __picolibc_export char *optarg; /* getopt(3) external variables */
-extern __picolibc_export int   optind;
-extern __picolibc_export int   opterr;
-extern __picolibc_export int   optopt;
+extern __picolibc_export_data char *optarg; /* getopt(3) external variables */
+extern __picolibc_export_data int   optind;
+extern __picolibc_export_data int   opterr;
+extern __picolibc_export_data int   optopt;
 int                            getopt(int, char                            *const[], const char *) __picolibc_export;
-extern __picolibc_export int   optreset; /* getopt(3) external variable */
+extern __picolibc_export_data int   optreset; /* getopt(3) external variable */
 
 #if __BSD_VISIBLE || (__XSI_VISIBLE >= 4 && __POSIX_VISIBLE < 200809)
 pid_t vfork(void) __picolibc_export;

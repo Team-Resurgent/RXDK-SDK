@@ -312,4 +312,107 @@ _END_STD_C
 #include <ssp/wchar.h>
 #endif
 
+/* Xbox: Microsoft CRT names from RXDK's libc, where Microsoft declares them.
+ * Spellings without the leading underscore are the same functions. */
+#ifdef _WIN32
+#include <sys/cdefs.h>
+#define __need_size_t
+#define __need_wchar_t
+#define __need_wint_t
+#include <stddef.h>
+#include <stdint.h>
+#define __need___va_list
+#include <stdarg.h>
+#include <sys/_types.h>
+_BEGIN_STD_C
+#ifndef _wcsicmp
+int _wcsicmp(const wchar_t *, const wchar_t *) __picolibc_export;
+#endif
+#ifndef _wcsnicmp
+int _wcsnicmp(const wchar_t *, const wchar_t *, size_t) __picolibc_export;
+#endif
+#ifndef _wcslwr
+wchar_t *_wcslwr(wchar_t *) __picolibc_export;
+#endif
+#ifndef _wcslwr_s
+int _wcslwr_s(wchar_t *, size_t) __picolibc_export;
+#endif
+#ifndef wcscat_s
+int wcscat_s(wchar_t *, size_t, const wchar_t *) __picolibc_export;
+#endif
+#ifndef wcscpy_s
+int wcscpy_s(wchar_t *, size_t, const wchar_t *) __picolibc_export;
+#endif
+#ifndef wcsncpy_s
+int wcsncpy_s(wchar_t *, size_t, const wchar_t *, size_t) __picolibc_export;
+#endif
+#ifndef wcstok_s
+wchar_t *wcstok_s(wchar_t *, const wchar_t *, wchar_t **) __picolibc_export;
+#endif
+#ifndef _wcstok
+wchar_t *_wcstok(wchar_t *, const wchar_t *) __picolibc_export;
+#endif
+#ifndef _wtof
+double _wtof(const wchar_t *) __picolibc_export;
+#endif
+#ifndef _wtoi
+int _wtoi(const wchar_t *) __picolibc_export;
+#endif
+#ifndef _wtoi64
+long long _wtoi64(const wchar_t *) __picolibc_export;
+#endif
+#ifndef _wtol
+long _wtol(const wchar_t *) __picolibc_export;
+#endif
+#ifndef _wfopen
+__FILE *_wfopen(const wchar_t *, const wchar_t *) __picolibc_export;
+#endif
+#ifndef _wfsopen
+__FILE *_wfsopen(const wchar_t *, const wchar_t *, int) __picolibc_export;
+#endif
+#ifndef _wfopen_s
+int _wfopen_s(__FILE **, const wchar_t *, const wchar_t *) __picolibc_export;
+#endif
+#ifndef _wcstoi64
+long long _wcstoi64(const wchar_t *, wchar_t **, int) __picolibc_export;
+#endif
+#ifndef _wcstoui64
+unsigned long long _wcstoui64(const wchar_t *, wchar_t **, int) __picolibc_export;
+#endif
+#ifndef _snwprintf
+int _snwprintf(wchar_t *, size_t, const wchar_t *, ...) __picolibc_export;
+#endif
+#ifndef _vsnwprintf
+int _vsnwprintf(wchar_t *, size_t, const wchar_t *, __gnuc_va_list) __picolibc_export;
+#endif
+#ifndef _swprintf
+int _swprintf(wchar_t *, const wchar_t *, ...) __picolibc_export;
+#endif
+#ifndef _vswprintf
+int _vswprintf(wchar_t *, const wchar_t *, __gnuc_va_list) __picolibc_export;
+#endif
+#ifndef swprintf_s
+int swprintf_s(wchar_t *, size_t, const wchar_t *, ...) __picolibc_export;
+#endif
+#ifndef swscanf_s
+int swscanf_s(const wchar_t *, const wchar_t *, ...) __picolibc_export;
+#endif
+#ifndef vswprintf_s
+int vswprintf_s(wchar_t *, size_t, const wchar_t *, __gnuc_va_list) __picolibc_export;
+#endif
+#ifndef _wsplitpath
+void _wsplitpath(const wchar_t *, wchar_t *, wchar_t *, wchar_t *, wchar_t *) __picolibc_export;
+#endif
+#ifndef wcsicmp
+int wcsicmp(const wchar_t *, const wchar_t *) __picolibc_export;
+#endif
+#ifndef wcsnicmp
+int wcsnicmp(const wchar_t *, const wchar_t *, size_t) __picolibc_export;
+#endif
+#ifndef wcslwr
+wchar_t *wcslwr(wchar_t *) __picolibc_export;
+#endif
+_END_STD_C
+#endif
+
 #endif /* _WCHAR_H_ */

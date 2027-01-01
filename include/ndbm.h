@@ -74,17 +74,17 @@ typedef DB          DBM;
 #define dbm_pagfno(a) DBM_PAGFNO_NOT_AVAILABLE
 
 _BEGIN_STD_C
-int   dbm_clearerr(DBM *);
-void  dbm_close(DBM *);
-int   dbm_delete(DBM *, datum);
-int   dbm_error(DBM *);
-datum dbm_fetch(DBM *, datum);
-datum dbm_firstkey(DBM *);
-datum dbm_nextkey(DBM *);
-DBM  *dbm_open(const char *, int, mode_t);
-int   dbm_store(DBM *, datum, datum, int);
+int   dbm_clearerr(DBM *) __picolibc_export;
+void  dbm_close(DBM *) __picolibc_export;
+int   dbm_delete(DBM *, datum) __picolibc_export;
+int   dbm_error(DBM *) __picolibc_export;
+datum dbm_fetch(DBM *, datum) __picolibc_export;
+datum dbm_firstkey(DBM *) __picolibc_export;
+datum dbm_nextkey(DBM *) __picolibc_export;
+DBM  *dbm_open(const char *, int, mode_t) __picolibc_export;
+int   dbm_store(DBM *, datum, datum, int) __picolibc_export;
 #if __BSD_VISIBLE
-int dbm_dirfno(DBM *);
+int dbm_dirfno(DBM *) __picolibc_export;
 #endif
 _END_STD_C
 

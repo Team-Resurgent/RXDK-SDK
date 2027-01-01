@@ -47,7 +47,7 @@ struct tms {
     clock_t tms_cstime; /* system time, children */
 };
 
-clock_t times(struct tms *);
+clock_t times(struct tms *) __picolibc_export;
 
 _END_STD_C
 

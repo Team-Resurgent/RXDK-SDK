@@ -213,7 +213,7 @@ int timingsafe_bcmp(const void *, const void *, size_t) __picolibc_export;
 int timingsafe_memcmp(const void *, const void *, size_t) __picolibc_export;
 #endif
 
-#if __STDC_WANT_LIB_EXT1__ == 1
+#if __STDC_WANT_LIB_EXT1__ == 1 || defined(_WIN32)
 #ifndef __STDC_LIB_EXT1__
 #define __STDC_LIB_EXT1__ 1
 #endif
@@ -248,6 +248,87 @@ _END_STD_C
 
 #if __SSP_FORTIFY_LEVEL > 0
 #include <ssp/string.h>
+#endif
+
+/* Xbox: Microsoft CRT names from RXDK's libc, where Microsoft declares them.
+ * Spellings without the leading underscore are the same functions. */
+#ifdef _WIN32
+#include <sys/cdefs.h>
+#define __need_size_t
+#define __need_wchar_t
+#define __need_wint_t
+#include <stddef.h>
+#include <stdint.h>
+#define __need___va_list
+#include <stdarg.h>
+_BEGIN_STD_C
+#ifndef _stricmp
+int _stricmp(const char *, const char *) __picolibc_export;
+#endif
+#ifndef _strnicmp
+int _strnicmp(const char *, const char *, size_t) __picolibc_export;
+#endif
+#ifndef _strcmpi
+int _strcmpi(const char *, const char *) __picolibc_export;
+#endif
+#ifndef _memicmp
+int _memicmp(const void *, const void *, size_t) __picolibc_export;
+#endif
+#ifndef _strdup
+char *_strdup(const char *) __picolibc_export;
+#endif
+#ifndef strtok_s
+char *strtok_s(char *, const char *, char **) __picolibc_export;
+#endif
+#ifndef _wcsicmp
+int _wcsicmp(const wchar_t *, const wchar_t *) __picolibc_export;
+#endif
+#ifndef _wcsnicmp
+int _wcsnicmp(const wchar_t *, const wchar_t *, size_t) __picolibc_export;
+#endif
+#ifndef _wcslwr
+wchar_t *_wcslwr(wchar_t *) __picolibc_export;
+#endif
+#ifndef _wcslwr_s
+int _wcslwr_s(wchar_t *, size_t) __picolibc_export;
+#endif
+#ifndef wcscat_s
+int wcscat_s(wchar_t *, size_t, const wchar_t *) __picolibc_export;
+#endif
+#ifndef wcscpy_s
+int wcscpy_s(wchar_t *, size_t, const wchar_t *) __picolibc_export;
+#endif
+#ifndef wcsncpy_s
+int wcsncpy_s(wchar_t *, size_t, const wchar_t *, size_t) __picolibc_export;
+#endif
+#ifndef wcstok_s
+wchar_t *wcstok_s(wchar_t *, const wchar_t *, wchar_t **) __picolibc_export;
+#endif
+#ifndef _wcstok
+wchar_t *_wcstok(wchar_t *, const wchar_t *) __picolibc_export;
+#endif
+#ifndef stricmp
+int stricmp(const char *, const char *) __picolibc_export;
+#endif
+#ifndef strnicmp
+int strnicmp(const char *, const char *, size_t) __picolibc_export;
+#endif
+#ifndef strcmpi
+int strcmpi(const char *, const char *) __picolibc_export;
+#endif
+#ifndef memicmp
+int memicmp(const void *, const void *, size_t) __picolibc_export;
+#endif
+#ifndef wcsicmp
+int wcsicmp(const wchar_t *, const wchar_t *) __picolibc_export;
+#endif
+#ifndef wcsnicmp
+int wcsnicmp(const wchar_t *, const wchar_t *, size_t) __picolibc_export;
+#endif
+#ifndef wcslwr
+wchar_t *wcslwr(wchar_t *) __picolibc_export;
+#endif
+_END_STD_C
 #endif
 
 #endif /* _STRING_H_ */

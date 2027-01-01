@@ -17,6 +17,7 @@
 #ifndef _SYS_XBOX_TZ_H_
 #define _SYS_XBOX_TZ_H_
 
+#include <sys/cdefs.h>
 #include <stddef.h>
 
 #ifdef __cplusplus
@@ -51,7 +52,7 @@ struct __xbox_tz_info {
  * replaced with a numeric one such as <+0530>. Returns the rule length, or -1 if
  * it does not fit in `size` bytes.
  */
-int __xbox_tz_rule(const struct __xbox_tz_info *info, char *buf, size_t size);
+int __xbox_tz_rule(const struct __xbox_tz_info *info, char *buf, size_t size) __picolibc_export;
 
 #ifdef __cplusplus
 }

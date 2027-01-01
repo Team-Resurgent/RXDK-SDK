@@ -301,8 +301,8 @@ toupper_l(int c, locale_t l)
 
 /* These must be exported: the isalpha()/isctype() macros dereference
  * them directly from user code, so they must be visible in the DSO. */
-extern __picolibc_export const char  _ctype_b[];
-extern __picolibc_export const short _ctype_wide[];
+extern __picolibc_export_data const char  _ctype_b[];
+extern __picolibc_export_data const short _ctype_wide[];
 
 #define _ctype_       (_ctype_b + _CTYPE_OFFSET)
 
@@ -416,5 +416,26 @@ isblank_l(int c, locale_t l)
 #endif /* else _PICOLIBC_CTYPE_SMALL */
 
 _END_STD_C
+
+/* Xbox: Microsoft CRT names from RXDK's libc, where Microsoft declares them.
+ * Spellings without the leading underscore are the same functions. */
+#ifdef _WIN32
+#include <sys/cdefs.h>
+#define __need_size_t
+#define __need_wchar_t
+#define __need_wint_t
+#include <stddef.h>
+#include <stdint.h>
+#define __need___va_list
+#include <stdarg.h>
+_BEGIN_STD_C
+#ifndef _isctype
+int _isctype(int, int) __picolibc_export;
+#endif
+#ifndef is_wctype
+int is_wctype(wint_t, unsigned short) __picolibc_export;
+#endif
+_END_STD_C
+#endif
 
 #endif /* _CTYPE_H_ */

@@ -131,24 +131,24 @@ typedef __off_t off_t;
 /*
  * Function declarations.
  */
-void *mmap(void *addr, size_t len, int prot, int flags, int fd, off_t offset);
-int   munmap(void *addr, size_t len);
-int   mprotect(void *addr, size_t len, int prot);
-int   msync(void *addr, size_t len, int flags);
-int   mlock(const void *addr, size_t len);
-int   munlock(const void *addr, size_t len);
-int   mlockall(int flags);
-int   munlockall(void);
-int   posix_madvise(void *addr, size_t len, int advice);
+void *mmap(void *addr, size_t len, int prot, int flags, int fd, off_t offset) __picolibc_export;
+int   munmap(void *addr, size_t len) __picolibc_export;
+int   mprotect(void *addr, size_t len, int prot) __picolibc_export;
+int   msync(void *addr, size_t len, int flags) __picolibc_export;
+int   mlock(const void *addr, size_t len) __picolibc_export;
+int   munlock(const void *addr, size_t len) __picolibc_export;
+int   mlockall(int flags) __picolibc_export;
+int   munlockall(void) __picolibc_export;
+int   posix_madvise(void *addr, size_t len, int advice) __picolibc_export;
 #if __GNU_VISIBLE
-int madvise(void *addr, size_t len, int advice);
+int madvise(void *addr, size_t len, int advice) __picolibc_export;
 #endif
 /* POSIX shared memory: no cross-process namespace on the console (ENOSYS). */
-int shm_open(const char *name, int oflag, __mode_t mode);
-int shm_unlink(const char *name);
+int shm_open(const char *name, int oflag, __mode_t mode) __picolibc_export;
+int shm_unlink(const char *name) __picolibc_export;
 
-int shm_open(const char *name, int oflag, __mode_t mode);
-int shm_unlink(const char *name);
+int shm_open(const char *name, int oflag, __mode_t mode) __picolibc_export;
+int shm_unlink(const char *name) __picolibc_export;
 
 _END_STD_C
 

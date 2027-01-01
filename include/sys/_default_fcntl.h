@@ -203,10 +203,10 @@ extern int open(const char *, int, ...);
 #if __ATFILE_VISIBLE
 extern int openat(int, const char *, int, ...);
 #endif
-extern int creat(const char *, mode_t);
+extern int creat(const char *, mode_t) __picolibc_export;
 extern int fcntl(int, int, ...);
 #if __BSD_VISIBLE
-extern int flock(int, int);
+extern int flock(int, int) __picolibc_export;
 #endif
 
 /* Provide _<systemcall> prototypes for functions provided by some versions
@@ -226,8 +226,8 @@ extern int open64(const char *, int, ...);
 #define POSIX_FADV_WILLNEED   3
 #define POSIX_FADV_DONTNEED   4
 #define POSIX_FADV_NOREUSE    5
-int posix_fadvise(int __fd, off_t __offset, off_t __len, int __advice);
-int posix_fallocate(int __fd, off_t __offset, off_t __len);
+int posix_fadvise(int __fd, off_t __offset, off_t __len, int __advice) __picolibc_export;
+int posix_fallocate(int __fd, off_t __offset, off_t __len) __picolibc_export;
 
 _END_STD_C
 

@@ -66,20 +66,20 @@ struct __file_bufio {
     int               len;  /* valid data in buf */
     int               off;  /* offset of data in buf */
     union {
-        ssize_t (*read_int)(int fd, void *buf, size_t count);
-        ssize_t (*read_ptr)(void *ptr, void *buf, size_t count);
+        ssize_t (__picolibc_cc *read_int)(int fd, void *buf, size_t count);
+        ssize_t (__picolibc_cc *read_ptr)(void *ptr, void *buf, size_t count);
     };
     union {
-        ssize_t (*write_int)(int fd, const void *buf, size_t count);
-        ssize_t (*write_ptr)(void *ptr, const void *buf, size_t count);
+        ssize_t (__picolibc_cc *write_int)(int fd, const void *buf, size_t count);
+        ssize_t (__picolibc_cc *write_ptr)(void *ptr, const void *buf, size_t count);
     };
     union {
-        __off_t (*lseek_int)(int fd, __off_t offset, int whence);
-        __off_t (*lseek_ptr)(void *ptr, __off_t offset, int whence);
+        __off_t (__picolibc_cc *lseek_int)(int fd, __off_t offset, int whence);
+        __off_t (__picolibc_cc *lseek_ptr)(void *ptr, __off_t offset, int whence);
     };
     union {
-        int (*close_int)(int fd);
-        int (*close_ptr)(void *ptr);
+        int (__picolibc_cc *close_int)(int fd);
+        int (__picolibc_cc *close_ptr)(void *ptr);
     };
 #ifdef __STDIO_BUFIO_LOCKING
     _LOCK_T lock;
@@ -116,7 +116,7 @@ struct __file_bufio {
     }
 
 #ifdef __STDIO_BUFIO_LOCKING
-void __bufio_lock_init(FILE *f);
+void __bufio_lock_init(FILE *f) __picolibc_export;
 #endif
 
 static inline void __no_thread_safety_analysis
@@ -154,24 +154,24 @@ __bufio_unlock(FILE *f)
 #endif
 }
 
-int   __bufio_flush_locked(FILE *f);
+int   __bufio_flush_locked(FILE *f) __picolibc_export;
 
-int   __bufio_fill_locked(FILE *f);
+int   __bufio_fill_locked(FILE *f) __picolibc_export;
 
-int   __bufio_setdir_locked(FILE *f, uint8_t dir);
+int   __bufio_setdir_locked(FILE *f, uint8_t dir) __picolibc_export;
 
-int   __bufio_flush(FILE *f);
+int   __bufio_flush(FILE *f) __picolibc_export;
 
-int   __bufio_put(char c, FILE *f);
+int   __bufio_put(char c, FILE *f) __picolibc_export;
 
-int   __bufio_get(FILE *f);
+int   __bufio_get(FILE *f) __picolibc_export;
 
-off_t __bufio_seek(FILE *f, off_t offset, int whence);
+off_t __bufio_seek(FILE *f, off_t offset, int whence) __picolibc_export;
 
-int   __bufio_setvbuf(FILE *f, char *buf, int mode, size_t size);
+int   __bufio_setvbuf(FILE *f, char *buf, int mode, size_t size) __picolibc_export;
 
-int   __bufio_close(FILE *f);
+int   __bufio_close(FILE *f) __picolibc_export;
 
-int   __bufio_close_nf(FILE *f);
+int   __bufio_close_nf(FILE *f) __picolibc_export;
 
 #endif /* _STDIO_BUFIO_H_ */

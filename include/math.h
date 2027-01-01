@@ -869,7 +869,7 @@ long double ufromfpxl(long double, int, unsigned int) __picolibc_export;    /* X
 #endif /* __GNU_VISIBLE || __ISO_C_VISIBLE >= 2023 */
 
 #if __MISC_VISIBLE || __XSI_VISIBLE
-extern __picolibc_export int signgam;
+extern __picolibc_export_data int signgam;
 #endif /* __MISC_VISIBLE || __XSI_VISIBLE */
 
 /* Useful constants.  */

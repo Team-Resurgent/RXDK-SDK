@@ -92,16 +92,27 @@
  * can be safely replaced with nothing when not supported
  */
 
+/* Xbox: the C library is __cdecl whatever the caller's default convention
+ * (some code, and the Xbox libraries, build with __stdcall as the default),
+ * as Microsoft's CRT headers declare it.  __picolibc_cc also marks the callbacks
+ * the library calls.  Variables take __picolibc_export_data. */
+#if defined(_WIN32) && defined(__i386__)
+#define __picolibc_cc __attribute__((__cdecl__))
+#else
+#define __picolibc_cc
+#endif
+
 #if __has_attribute(__visibility__) && defined(__PICOLIBC_EXPORT)
 /* Define __PICOLIBC_EXPORT to force public picolibc symbols to have default (exported) visibility
  * even when picolibc is built with a more limited default visibility.
  * This is useful when building picolibc as part of a library while remaining callable
  * from outside that library.
  */
-#define __picolibc_export __attribute__((__visibility__("default")))
+#define __picolibc_export_data __attribute__((__visibility__("default")))
 #else
-#define __picolibc_export
+#define __picolibc_export_data
 #endif
+#define __picolibc_export __picolibc_export_data __picolibc_cc
 
 #if __has_attribute(__pure__)
 #define __pure __attribute__((__pure__))

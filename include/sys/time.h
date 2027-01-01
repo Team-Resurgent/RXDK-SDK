@@ -65,11 +65,11 @@ struct itimerval {
     struct timeval it_value;    /* current value */
 };
 
-int getitimer(int __which, struct itimerval *__value);
-int gettimeofday(struct timeval * __restrict __p, void * __restrict __tz);
+int getitimer(int __which, struct itimerval *__value) __picolibc_export;
+int gettimeofday(struct timeval * __restrict __p, void * __restrict __tz) __picolibc_export;
 int setitimer(int __which, const struct itimerval * __restrict __value,
-              struct itimerval * __restrict __ovalue);
-int utimes(const char *, const struct timeval[2]);
+              struct itimerval * __restrict __ovalue) __picolibc_export;
+int utimes(const char *, const struct timeval[2]) __picolibc_export;
 
 #if __BSD_VISIBLE
 
@@ -78,10 +78,10 @@ struct timezone {
     int tz_dsttime;     /* type of dst correction */
 };
 
-int adjtime(const struct timeval *, struct timeval *);
-int futimes(int, const struct timeval[2]);
-int lutimes(const char *, const struct timeval[2]);
-int settimeofday(const struct timeval *, const struct timezone *);
+int adjtime(const struct timeval *, struct timeval *) __picolibc_export;
+int futimes(int, const struct timeval[2]) __picolibc_export;
+int lutimes(const char *, const struct timeval[2]) __picolibc_export;
+int settimeofday(const struct timeval *, const struct timezone *) __picolibc_export;
 
 #define DST_NONE 0 /* not on dst */
 #define DST_USA  1 /* USA style dst */
@@ -425,7 +425,7 @@ tvtosbt(struct timeval _tv)
 #endif /* __BSD_VISIBLE */
 
 #if __GNU_VISIBLE
-int futimesat(int, const char *, const struct timeval[2]);
+int futimesat(int, const char *, const struct timeval[2]) __picolibc_export;
 #endif
 
 #include <machine/_time.h>

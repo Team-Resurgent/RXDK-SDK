@@ -41,7 +41,7 @@
 
 _BEGIN_STD_C
 
-int ioctl(int fd, unsigned long op, void *param);
+int ioctl(int fd, unsigned long op, void *param) __picolibc_export;
 
 #define TIOCGWINSZ (('T' << 8) | 1)
 #define TIOCSWINSZ (('T' << 8) | 2)

@@ -64,12 +64,30 @@ char *_user_strerror(int errnum, int internal, int *errptr) __picolibc_export;
 int *__PICOLIBC_ERRNO_FUNCTION(void) __picolibc_export;
 #define errno (*__PICOLIBC_ERRNO_FUNCTION())
 #else
-extern __picolibc_export __THREAD_LOCAL_ERRNO int errno;
+extern __picolibc_export_data __THREAD_LOCAL_ERRNO int errno;
 #define errno errno
 #endif
 
 #include <sys/errno.h>
 
 _END_STD_C
+
+/* Xbox: Microsoft CRT names from RXDK's libc, where Microsoft declares them.
+ * Spellings without the leading underscore are the same functions. */
+#ifdef _WIN32
+#include <sys/cdefs.h>
+#define __need_size_t
+#define __need_wchar_t
+#define __need_wint_t
+#include <stddef.h>
+#include <stdint.h>
+#define __need___va_list
+#include <stdarg.h>
+_BEGIN_STD_C
+#ifndef _errno
+int *_errno(void) __picolibc_export;
+#endif
+_END_STD_C
+#endif
 
 #endif /* !__ERRNO_H__ */

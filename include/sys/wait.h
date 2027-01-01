@@ -37,10 +37,10 @@ _BEGIN_STD_C
 #include <sys/_wait.h>
 #include <sys/resource.h>
 
-pid_t wait(int *);
-pid_t waitpid(pid_t, int *, int);
-pid_t wait3(int *, int, struct rusage *);
-pid_t wait4(pid_t, int *, int, struct rusage *);
+pid_t wait(int *) __picolibc_export;
+pid_t waitpid(pid_t, int *, int) __picolibc_export;
+pid_t wait3(int *, int, struct rusage *) __picolibc_export;
+pid_t wait4(pid_t, int *, int, struct rusage *) __picolibc_export;
 
 /* waitid()/idtype_t need siginfo_t, which <signal.h> exposes only under
    __POSIX_VISIBLE; guard the addition the same way. A single-title console has
@@ -62,7 +62,7 @@ typedef enum { P_ALL = 0, P_PID = 1, P_PGID = 2 } idtype_t;
 #ifndef WNOWAIT
 #define WNOWAIT    0x01000000
 #endif
-int waitid(idtype_t idtype, id_t id, siginfo_t *infop, int options);
+int waitid(idtype_t idtype, id_t id, siginfo_t *infop, int options) __picolibc_export;
 #endif
 
 _END_STD_C

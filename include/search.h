@@ -64,7 +64,7 @@ struct hsearch_data {
 
 #ifndef __compar_fn_t_defined
 #define __compar_fn_t_defined
-typedef int (*__compar_fn_t)(const void *, const void *);
+typedef int (__picolibc_cc *__compar_fn_t)(const void *, const void *);
 #endif
 
 _BEGIN_STD_C
@@ -75,10 +75,10 @@ int    hcreate_r(size_t, struct hsearch_data *) __picolibc_export;
 void   hdestroy_r(struct hsearch_data *) __picolibc_export;
 int    hsearch_r(ENTRY, ACTION, ENTRY **, struct hsearch_data *) __picolibc_export;
 void  *tdelete(const void  *__restrict, void  **__restrict, __compar_fn_t) __picolibc_export;
-void   tdestroy(void *, void (*)(void *)) __picolibc_export;
+void   tdestroy(void *, void (__picolibc_cc *)(void *)) __picolibc_export;
 void  *tfind(const void *, void **, __compar_fn_t) __picolibc_export;
 void  *tsearch(const void *, void **, __compar_fn_t) __picolibc_export;
-void   twalk(const void *, void (*)(const void *, VISIT, int)) __picolibc_export;
+void   twalk(const void *, void (__picolibc_cc *)(const void *, VISIT, int)) __picolibc_export;
 _END_STD_C
 
 #endif /* !_SEARCH_H_ */

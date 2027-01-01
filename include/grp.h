@@ -65,30 +65,30 @@ struct group {
     char **gr_mem;  /* group members */
 };
 
-struct group *getgrgid(gid_t);
-struct group *getgrnam(const char *);
+struct group *getgrgid(gid_t) __picolibc_export;
+struct group *getgrnam(const char *) __picolibc_export;
 
 #if __MISC_VISIBLE || __POSIX_VISIBLE
-int getgrnam_r(const char *, struct group *, char *, size_t, struct group **);
-int getgrgid_r(gid_t, struct group *, char *, size_t, struct group **);
+int getgrnam_r(const char *, struct group *, char *, size_t, struct group **) __picolibc_export;
+int getgrgid_r(gid_t, struct group *, char *, size_t, struct group **) __picolibc_export;
 #endif /* __MISC_VISIBLE || __POSIX_VISIBLE */
 
 #if __MISC_VISIBLE
 int           getgrent_r(struct group           *__restrict gbuf, char           *__restrict buf, size_t size,
-                         struct group           **__restrict gbufp);
-struct group *fgetgrent(__FILE *stream);
+                         struct group           **__restrict gbufp) __picolibc_export;
+struct group *fgetgrent(__FILE *stream) __picolibc_export;
 int fgetgrent_r(__FILE * __restrict stream, struct group * __restrict gbuf, char * __restrict buf,
-                size_t size, struct group ** __restrict gbufp);
+                size_t size, struct group ** __restrict gbufp) __picolibc_export;
 #endif
 
 #if __MISC_VISIBLE || __XSI_VISIBLE >= 4
-struct group *getgrent(void);
-void          setgrent(void);
-void          endgrent(void);
+struct group *getgrent(void) __picolibc_export;
+void          setgrent(void) __picolibc_export;
+void          endgrent(void) __picolibc_export;
 #endif /* __MISC_VISIBLE || __XSI_VISIBLE >= 4 */
 
 #if __BSD_VISIBLE
-int initgroups(const char *, gid_t);
+int initgroups(const char *, gid_t) __picolibc_export;
 #endif /* __BSD_VISIBLE */
 
 _END_STD_C

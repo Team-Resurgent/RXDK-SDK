@@ -41,49 +41,49 @@
 _BEGIN_STD_C
 
 #if __MISC_VISIBLE || __POSIX_VISIBLE >= 200809 || __XSI_VISIBLE >= 700
-int alphasort(const struct dirent **, const struct dirent **);
+int alphasort(const struct dirent **, const struct dirent **) __picolibc_export;
 #endif
 
-int closedir(DIR *);
+int closedir(DIR *) __picolibc_export;
 
 #if __MISC_VISIBLE || __POSIX_VISIBLE >= 200809 || __XSI_VISIBLE >= 700
-int dirfd(DIR *);
+int dirfd(DIR *) __picolibc_export;
 #endif
 
 #if __BSD_VISIBLE
-int fdclosedir(DIR *);
+int fdclosedir(DIR *) __picolibc_export;
 #endif
 
-DIR *fdopendir(int);
+DIR *fdopendir(int) __picolibc_export;
 
-DIR *opendir(const char *);
+DIR *opendir(const char *) __picolibc_export;
 
 #if __POSIX_VISIBLE >= 202405
-ssize_t posix_getdents(int, void *, size_t, int);
+ssize_t posix_getdents(int, void *, size_t, int) __picolibc_export;
 #endif /* __POSIX_VISIBLE >= 202405 */
 
-struct dirent *readdir(DIR *);
+struct dirent *readdir(DIR *) __picolibc_export;
 
 #if __POSIX_VISIBLE >= 199506 || __XSI_VISIBLE >= 500
-int readdir_r(DIR * __restrict, struct dirent * __restrict, struct dirent ** __restrict);
+int readdir_r(DIR * __restrict, struct dirent * __restrict, struct dirent ** __restrict) __picolibc_export;
 #endif
 
-void rewinddir(DIR *);
+void rewinddir(DIR *) __picolibc_export;
 
 #if __MISC_VISIBLE || __POSIX_VISIBLE >= 200809 || __XSI_VISIBLE >= 700
-int scandir(const char *, struct dirent ***, int (*)(const struct dirent *),
-            int (*)(const struct dirent **, const struct dirent **));
+int scandir(const char *, struct dirent ***, int (__picolibc_cc *)(const struct dirent *),
+            int (__picolibc_cc *)(const struct dirent **, const struct dirent **)) __picolibc_export;
 #endif
 
 #if __MISC_VISIBLE || __XSI_VISIBLE
-void seekdir(DIR *, long);
-long telldir(DIR *);
+void seekdir(DIR *, long) __picolibc_export;
+long telldir(DIR *) __picolibc_export;
 #endif
 
 #if __GNU_VISIBLE
-int scandirat(int, const char *, struct dirent ***, int (*)(const struct dirent *),
-              int (*)(const struct dirent **, const struct dirent **));
-int versionsort(const struct dirent **, const struct dirent **);
+int scandirat(int, const char *, struct dirent ***, int (__picolibc_cc *)(const struct dirent *),
+              int (__picolibc_cc *)(const struct dirent **, const struct dirent **)) __picolibc_export;
+int versionsort(const struct dirent **, const struct dirent **) __picolibc_export;
 #endif
 
 _END_STD_C

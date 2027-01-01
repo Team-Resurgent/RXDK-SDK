@@ -30,9 +30,9 @@ _BEGIN_STD_C
    and the XPG variant wins; this also makes string.h skip its GNU block when it is
    included after us (its guard is `__GNU_VISIBLE && !defined(basename)`). */
 #undef basename
-char *__xpg_basename(char *) __asm__("basename");
+char *__xpg_basename(char *) __asm__("basename") __picolibc_export;
 #define basename __xpg_basename
-char *dirname(char *);
+char *dirname(char *) __picolibc_export;
 
 _END_STD_C
 

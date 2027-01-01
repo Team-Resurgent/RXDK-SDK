@@ -29,18 +29,18 @@ extern "C" {
 
 /* Per-type prototypes. */
 #define __STDBIT_DECL(SUF, T)                       \
-    unsigned int stdc_leading_zeros_##SUF(T);       \
-    unsigned int stdc_leading_ones_##SUF(T);        \
-    unsigned int stdc_trailing_zeros_##SUF(T);      \
-    unsigned int stdc_trailing_ones_##SUF(T);       \
-    unsigned int stdc_first_leading_zero_##SUF(T);  \
-    unsigned int stdc_first_leading_one_##SUF(T);   \
-    unsigned int stdc_first_trailing_zero_##SUF(T); \
-    unsigned int stdc_first_trailing_one_##SUF(T);  \
-    unsigned int stdc_count_zeros_##SUF(T);         \
-    unsigned int stdc_count_ones_##SUF(T);          \
-    _Bool stdc_has_single_bit_##SUF(T);             \
-    unsigned int stdc_bit_width_##SUF(T);           \
+    unsigned int stdc_leading_zeros_##SUF(T) __picolibc_export;       \
+    unsigned int stdc_leading_ones_##SUF(T) __picolibc_export;        \
+    unsigned int stdc_trailing_zeros_##SUF(T) __picolibc_export;      \
+    unsigned int stdc_trailing_ones_##SUF(T) __picolibc_export;       \
+    unsigned int stdc_first_leading_zero_##SUF(T) __picolibc_export;  \
+    unsigned int stdc_first_leading_one_##SUF(T) __picolibc_export;   \
+    unsigned int stdc_first_trailing_zero_##SUF(T) __picolibc_export; \
+    unsigned int stdc_first_trailing_one_##SUF(T) __picolibc_export;  \
+    unsigned int stdc_count_zeros_##SUF(T) __picolibc_export;         \
+    unsigned int stdc_count_ones_##SUF(T) __picolibc_export;          \
+    _Bool stdc_has_single_bit_##SUF(T) __picolibc_export;             \
+    unsigned int stdc_bit_width_##SUF(T) __picolibc_export;           \
     T stdc_bit_floor_##SUF(T);                      \
     T stdc_bit_ceil_##SUF(T);
 

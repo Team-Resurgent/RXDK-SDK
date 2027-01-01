@@ -71,7 +71,7 @@ int sched_yield(void);
 #endif /* _POSIX_THREADS or _POSIX_PRIORITY_SCHEDULING */
 
 #if __GNU_VISIBLE
-int sched_getcpu(void);
+int sched_getcpu(void) __picolibc_export;
 
 /* The following functions should only be declared if the type
    cpu_set_t is defined through indirect inclusion of sys/cpuset.h,

@@ -97,9 +97,9 @@ struct __file {
 #define __SEXT   0x0020                /* struct is __file_ext */
 #define __SBUF   0x0040                /* struct is __file_bufio */
 #define __SWIDE  0x0080                /* wchar output mode */
-    int (*put)(char, struct __file *); /* function to write one char to device */
-    int (*get)(struct __file *);       /* function to read one char from device */
-    int (*flush)(struct __file *);     /* function to flush output to device */
+    int (__picolibc_cc *put)(char, struct __file *); /* function to write one char to device */
+    int (__picolibc_cc *get)(struct __file *);       /* function to read one char from device */
+    int (__picolibc_cc *flush)(struct __file *);     /* function to flush output to device */
 #ifdef __STDIO_LOCKING
     _LOCK_RECURSIVE_T lock;
 #endif
@@ -117,7 +117,7 @@ struct __file {
  */
 struct __file_close {
     struct __file file;                      /* main file struct */
-    int           (*close)(struct __file *); /* function to close file */
+    int           (__picolibc_cc *close)(struct __file *); /* function to close file */
 };
 
 #define FDEV_SETUP_CLOSE(__put, __get, __flush, __close, __flags)               \
@@ -128,8 +128,8 @@ struct __file_close {
 
 struct __file_ext {
     struct __file_close cfile; /* close file struct */
-    __off_t             (*seek)(struct __file *, __off_t offset, int whence);
-    int                 (*setvbuf)(struct __file *, char *buf, int mode, size_t size);
+    __off_t             (__picolibc_cc *seek)(struct __file *, __off_t offset, int whence);
+    int                 (__picolibc_cc *setvbuf)(struct __file *, char *buf, int mode, size_t size);
 };
 
 #define FDEV_SETUP_EXT(__put, __get, __flush, __close, __seek, __setvbuf, __flags)     \
@@ -161,9 +161,9 @@ typedef __FILE FILE;
 */
 #define __PICOLIBC_STDIO_GLOBALS
 
-extern __picolibc_export FILE * const stdin;
-extern __picolibc_export FILE * const stdout;
-extern __picolibc_export FILE * const stderr;
+extern __picolibc_export_data FILE * const stdin;
+extern __picolibc_export_data FILE * const stdout;
+extern __picolibc_export_data FILE * const stderr;
 
 /* The stdin, stdout, and stderr symbols are described as macros in the C
  * standard. */
@@ -203,8 +203,8 @@ extern __picolibc_export FILE * const stderr;
         .flush = (__flush),                               \
     }
 
-FILE *fdevopen(int (*__put)(char, FILE *), int (*__get)(FILE *),
-               int (*__flush)(FILE *)) __picolibc_export;
+FILE *fdevopen(int (__picolibc_cc *__put)(char, FILE *), int (__picolibc_cc *__get)(FILE *),
+               int (__picolibc_cc *__flush)(FILE *)) __picolibc_export;
 int   fclose(FILE *__stream) __nonnull((1)) __picolibc_export;
 int   fflush(FILE *stream)
 #ifndef __STDIO_EXIT_FLUSH
@@ -513,19 +513,19 @@ int     pclose(FILE *stream) __picolibc_export;
 #endif
 
 #if __BSD_VISIBLE
-FILE *funopen(const void *cookie, ssize_t (*readfn)(void *cookie, void *buf, size_t n),
-              ssize_t (*writefn)(void *cookie, const void *buf, size_t n),
-              off_t   (*seekfn)(void *cookie, off_t off, int whence),
-              int     (*closefn)(void *cookie)) __picolibc_export;
+FILE *funopen(const void *cookie, ssize_t (__picolibc_cc *readfn)(void *cookie, void *buf, size_t n),
+              ssize_t (__picolibc_cc *writefn)(void *cookie, const void *buf, size_t n),
+              off_t   (__picolibc_cc *seekfn)(void *cookie, off_t off, int whence),
+              int     (__picolibc_cc *closefn)(void *cookie)) __picolibc_export;
 #define fropen(__cookie, __fn) funopen(__cookie, __fn, NULL, NULL, NULL)
 #define fwopen(__cookie, __fn) funopen(__cookie, NULL, __fn, NULL, NULL)
 #endif /*__BSD_VISIBLE */
 
 #if __GNU_VISIBLE
-typedef ssize_t cookie_read_function_t(void *cookie, char *buf, size_t n);
-typedef ssize_t cookie_write_function_t(void *cookie, const char *buf, size_t n);
-typedef int     cookie_seek_function_t(void *cookie, off_t *pos, int whence);
-typedef int     cookie_close_function_t(void *cookie);
+typedef ssize_t __picolibc_cc cookie_read_function_t(void *cookie, char *buf, size_t n);
+typedef ssize_t __picolibc_cc cookie_write_function_t(void *cookie, const char *buf, size_t n);
+typedef int     __picolibc_cc cookie_seek_function_t(void *cookie, off_t *pos, int whence);
+typedef int     __picolibc_cc cookie_close_function_t(void *cookie);
 
 typedef struct cookie_io_functions_t {
     cookie_read_function_t  *read;
@@ -567,7 +567,7 @@ int ungetc_unlocked(int c, FILE *) __nonnull((2)) __picolibc_export;
 #endif
 #endif
 
-#if __STDC_WANT_LIB_EXT1__ == 1
+#if __STDC_WANT_LIB_EXT1__ == 1 || defined(_WIN32)
 #ifndef __STDC_LIB_EXT1__
 #define __STDC_LIB_EXT1__ 1
 #endif
@@ -706,6 +706,88 @@ _END_STD_C
 
 #if __SSP_FORTIFY_LEVEL > 0
 #include <ssp/stdio.h>
+#endif
+
+/* Xbox: Microsoft CRT names from RXDK's libc, where Microsoft declares them.
+ * Spellings without the leading underscore are the same functions. */
+#ifdef _WIN32
+#include <sys/cdefs.h>
+#define __need_size_t
+#define __need_wchar_t
+#define __need_wint_t
+#include <stddef.h>
+#include <stdint.h>
+#define __need___va_list
+#include <stdarg.h>
+#include <sys/_types.h>
+_BEGIN_STD_C
+#ifndef _fdopen
+FILE *_fdopen(int, const char *) __picolibc_export;
+#endif
+#ifndef _fsopen
+FILE *_fsopen(const char *, const char *, int) __picolibc_export;
+#endif
+#ifndef _wfopen
+FILE *_wfopen(const wchar_t *, const wchar_t *) __picolibc_export;
+#endif
+#ifndef _wfsopen
+FILE *_wfsopen(const wchar_t *, const wchar_t *, int) __picolibc_export;
+#endif
+#ifndef _wfopen_s
+int _wfopen_s(FILE **, const wchar_t *, const wchar_t *) __picolibc_export;
+#endif
+#ifndef fopen_s
+int fopen_s(FILE **, const char *, const char *) __picolibc_export;
+#endif
+#ifndef _fseeki64
+int _fseeki64(FILE *, long long, int) __picolibc_export;
+#endif
+#ifndef _scprintf
+int _scprintf(const char *, ...) __picolibc_export;
+#endif
+#ifndef _vscprintf
+int _vscprintf(const char *, __gnuc_va_list) __picolibc_export;
+#endif
+#ifndef _snprintf
+int _snprintf(char *, size_t, const char *, ...) __picolibc_export;
+#endif
+#ifndef _vsnprintf
+int _vsnprintf(char *, size_t, const char *, __gnuc_va_list) __picolibc_export;
+#endif
+#ifndef _vsnprintf_s
+int _vsnprintf_s(char *, size_t, size_t, const char *, __gnuc_va_list) __picolibc_export;
+#endif
+#ifndef _snwprintf
+int _snwprintf(wchar_t *, size_t, const wchar_t *, ...) __picolibc_export;
+#endif
+#ifndef _vsnwprintf
+int _vsnwprintf(wchar_t *, size_t, const wchar_t *, __gnuc_va_list) __picolibc_export;
+#endif
+#ifndef _swprintf
+int _swprintf(wchar_t *, const wchar_t *, ...) __picolibc_export;
+#endif
+#ifndef _vswprintf
+int _vswprintf(wchar_t *, const wchar_t *, __gnuc_va_list) __picolibc_export;
+#endif
+#ifndef _vswprintf_c_l
+int _vswprintf_c_l(wchar_t *, size_t, const wchar_t *, void *, __gnuc_va_list) __picolibc_export;
+#endif
+#ifndef sscanf_s
+int sscanf_s(const char *, const char *, ...) __picolibc_export;
+#endif
+#ifndef swscanf_s
+int swscanf_s(const wchar_t *, const wchar_t *, ...) __picolibc_export;
+#endif
+#ifndef swprintf_s
+int swprintf_s(wchar_t *, size_t, const wchar_t *, ...) __picolibc_export;
+#endif
+#ifndef vsprintf_s
+int vsprintf_s(char *, size_t, const char *, __gnuc_va_list) __picolibc_export;
+#endif
+#ifndef vswprintf_s
+int vswprintf_s(wchar_t *, size_t, const wchar_t *, __gnuc_va_list) __picolibc_export;
+#endif
+_END_STD_C
 #endif
 
 #endif /* _STDIO_H_ */

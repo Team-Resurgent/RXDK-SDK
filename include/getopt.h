@@ -141,10 +141,10 @@ typedef struct getopt_data {
 #endif /* __need_getopt_newlib */
 
 /* externally-defined variables */
-extern __picolibc_export char *optarg;
-extern __picolibc_export int   optind;
-extern __picolibc_export int   opterr;
-extern __picolibc_export int   optopt;
+extern __picolibc_export_data char *optarg;
+extern __picolibc_export_data int   optind;
+extern __picolibc_export_data int   opterr;
+extern __picolibc_export_data int   optopt;
 
 /* function prototypes */
 int getopt(int __argc, char * const __argv[], const char *__optstring) __picolibc_export;

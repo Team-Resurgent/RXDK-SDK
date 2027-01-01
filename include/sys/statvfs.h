@@ -65,8 +65,8 @@ struct statvfs {
 #define ST_RDONLY 0x0001 /* read-only file system */
 #define ST_NOSUID 0x0002 /* does not support setuid/setgid semantics */
 
-int statvfs(const char * __restrict __path, struct statvfs * __restrict __buf);
-int fstatvfs(int __fd, struct statvfs *__buf);
+int statvfs(const char * __restrict __path, struct statvfs * __restrict __buf) __picolibc_export;
+int fstatvfs(int __fd, struct statvfs *__buf) __picolibc_export;
 
 _END_STD_C
 

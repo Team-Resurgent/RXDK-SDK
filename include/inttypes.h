@@ -318,18 +318,18 @@ typedef wchar_t _wchar_t;
 #define SCNuPTR __SCNPTR(u)
 #define SCNxPTR __SCNPTR(x)
 
-intmax_t  imaxabs(intmax_t);
-imaxdiv_t imaxdiv(intmax_t __numer, intmax_t __denomer);
-intmax_t  strtoimax(const char  *__restrict, char  **__restrict, int);
-uintmax_t strtoumax(const char * __restrict, char ** __restrict, int);
-intmax_t  wcstoimax(const _wchar_t  *__restrict, _wchar_t  **__restrict, int);
-uintmax_t wcstoumax(const _wchar_t * __restrict, _wchar_t ** __restrict, int);
+intmax_t  imaxabs(intmax_t) __picolibc_export;
+imaxdiv_t imaxdiv(intmax_t __numer, intmax_t __denomer) __picolibc_export;
+intmax_t  strtoimax(const char  *__restrict, char  **__restrict, int) __picolibc_export;
+uintmax_t strtoumax(const char * __restrict, char ** __restrict, int) __picolibc_export;
+intmax_t  wcstoimax(const _wchar_t  *__restrict, _wchar_t  **__restrict, int) __picolibc_export;
+uintmax_t wcstoumax(const _wchar_t * __restrict, _wchar_t ** __restrict, int) __picolibc_export;
 
 #if __BSD_VISIBLE
-intmax_t  strtoimax_l(const char  *__restrict, char **_restrict, int, locale_t);
-uintmax_t strtoumax_l(const char * __restrict, char **_restrict, int, locale_t);
-intmax_t  wcstoimax_l(const _wchar_t  *__restrict, _wchar_t **_restrict, int, locale_t);
-uintmax_t wcstoumax_l(const _wchar_t * __restrict, _wchar_t **_restrict, int, locale_t);
+intmax_t  strtoimax_l(const char  *__restrict, char **_restrict, int, locale_t) __picolibc_export;
+uintmax_t strtoumax_l(const char * __restrict, char **_restrict, int, locale_t) __picolibc_export;
+intmax_t  wcstoimax_l(const _wchar_t  *__restrict, _wchar_t **_restrict, int, locale_t) __picolibc_export;
+uintmax_t wcstoumax_l(const _wchar_t * __restrict, _wchar_t **_restrict, int, locale_t) __picolibc_export;
 #endif
 
 _END_STD_C

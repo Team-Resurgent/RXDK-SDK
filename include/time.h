@@ -175,12 +175,12 @@ typedef __pid_t pid_t; /* process id */
 
 /* defines for the opengroup specifications Derived from Issue 1 of the SVID.  */
 #if __SVID_VISIBLE || __XSI_VISIBLE
-extern __picolibc_export long timezone;
-extern __picolibc_export int  daylight;
+extern __picolibc_export_data long timezone;
+extern __picolibc_export_data int  daylight;
 #endif
 
 #if __POSIX_VISIBLE
-extern __picolibc_export char * const tzname[2];
+extern __picolibc_export_data char * const tzname[2];
 #endif /* __POSIX_VISIBLE */
 
 char *asctime(const struct tm *_tblock) __picolibc_export;
@@ -219,7 +219,7 @@ double difftime(time_t _time2, time_t _time1) __picolibc_export;
 
 #if __XSI_VISIBLE >= 4
 
-extern __picolibc_export int getdate_err;
+extern __picolibc_export_data int getdate_err;
 
 struct tm                   *getdate(const char *) __picolibc_export;
 #endif /* __XSI_VISIBLE >= 4 */
@@ -310,5 +310,38 @@ typedef __rsize_t rsize_t;
 #endif
 
 _END_STD_C
+
+/* Xbox: Microsoft CRT names from RXDK's libc, where Microsoft declares them.
+ * Spellings without the leading underscore are the same functions. */
+#ifdef _WIN32
+#include <sys/cdefs.h>
+#define __need_size_t
+#define __need_wchar_t
+#define __need_wint_t
+#include <stddef.h>
+#include <stdint.h>
+#define __need___va_list
+#include <stdarg.h>
+_BEGIN_STD_C
+#ifndef _time64
+long long _time64(long long *) __picolibc_export;
+#endif
+#ifndef _localtime64
+struct tm *_localtime64(const long long *) __picolibc_export;
+#endif
+#ifndef _gmtime64
+struct tm *_gmtime64(const long long *) __picolibc_export;
+#endif
+#ifndef _localtime64_s
+int _localtime64_s(struct tm *, const long long *) __picolibc_export;
+#endif
+#ifndef _strdate
+void _strdate(char *) __picolibc_export;
+#endif
+#ifndef _strtime
+void _strtime(char *) __picolibc_export;
+#endif
+_END_STD_C
+#endif
 
 #endif /* _TIME_H_ */

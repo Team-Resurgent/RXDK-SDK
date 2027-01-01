@@ -78,14 +78,14 @@ struct rusage {
 #define RLIMIT_AS     6 /* Limit on address space size. */
 
 #if __XSI_VISIBLE
-int getpriority(int, id_t);
+int getpriority(int, id_t) __picolibc_export;
 #endif
-int getrlimit(int, struct rlimit *);
+int getrlimit(int, struct rlimit *) __picolibc_export;
 #if __XSI_VISIBLE
-int getrusage(int, struct rusage *);
-int setpriority(int, id_t, int);
+int getrusage(int, struct rusage *) __picolibc_export;
+int setpriority(int, id_t, int) __picolibc_export;
 #endif
-int setrlimit(int, const struct rlimit *);
+int setrlimit(int, const struct rlimit *) __picolibc_export;
 
 _END_STD_C
 

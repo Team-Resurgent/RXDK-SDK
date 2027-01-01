@@ -66,29 +66,29 @@ struct passwd {
     char *pw_shell; /* default shell */
 };
 
-struct passwd *getpwuid(uid_t uid);
+struct passwd *getpwuid(uid_t uid) __picolibc_export;
 
-int getpwuid_r(uid_t uid, struct passwd *pwd, char *buffer, size_t bufsize, struct passwd **result);
+int getpwuid_r(uid_t uid, struct passwd *pwd, char *buffer, size_t bufsize, struct passwd **result) __picolibc_export;
 
-struct passwd *getpwnam(const char *name);
+struct passwd *getpwnam(const char *name) __picolibc_export;
 
 int            getpwnam_r(const char *name, struct passwd *pwd, char *buffer, size_t bufsize,
-                          struct passwd **result);
+                          struct passwd **result) __picolibc_export;
 
 #if __MISC_VISIBLE || __XSI_VISIBLE >= 4
-struct passwd *getpwent(void);
-void           setpwent(void);
-void           endpwent(void);
+struct passwd *getpwent(void) __picolibc_export;
+void           setpwent(void) __picolibc_export;
+void           endpwent(void) __picolibc_export;
 #endif
 
 #if __MISC_VISIBLE || __SVID_VISIBLE
-struct passwd *fgetpwent(__FILE *stream);
+struct passwd *fgetpwent(__FILE *stream) __picolibc_export;
 int            fgetpwent_r(__FILE *stream, struct passwd *pwbuf, char *buf, size_t size,
-                           struct passwd **pwbufp);
+                           struct passwd **pwbufp) __picolibc_export;
 #endif
 
 #if __MISC_VISIBLE || __SVID_VISIBLE || __BSD_VISIBLE
-int getpwent_r(struct passwd *pwbuf, char *buf, size_t size, struct passwd **pwbufp);
+int getpwent_r(struct passwd *pwbuf, char *buf, size_t size, struct passwd **pwbufp) __picolibc_export;
 #endif
 
 _END_STD_C

@@ -198,19 +198,19 @@ struct winsize {
 #define TCOOFF    2
 #define TCOON     3
 
-speed_t cfgetispeed(const struct termios *);
-speed_t cfgetospeed(const struct termios *);
-int     cfsetispeed(struct termios *, speed_t);
-int     cfsetospeed(struct termios *, speed_t);
-int     tcdrain(int);
-int     tcflow(int, int);
-int     tcflush(int, int);
-int     tcgetattr(int, struct termios *);
-__pid_t tcgetsid(int);
-int     tcgetwinsize(int, struct winsize *);
-int     tcsendbreak(int, int);
-int     tcsetattr(int, int, const struct termios *);
-int     tcsetwinsize(int, const struct winsize *);
+speed_t cfgetispeed(const struct termios *) __picolibc_export;
+speed_t cfgetospeed(const struct termios *) __picolibc_export;
+int     cfsetispeed(struct termios *, speed_t) __picolibc_export;
+int     cfsetospeed(struct termios *, speed_t) __picolibc_export;
+int     tcdrain(int) __picolibc_export;
+int     tcflow(int, int) __picolibc_export;
+int     tcflush(int, int) __picolibc_export;
+int     tcgetattr(int, struct termios *) __picolibc_export;
+__pid_t tcgetsid(int) __picolibc_export;
+int     tcgetwinsize(int, struct winsize *) __picolibc_export;
+int     tcsendbreak(int, int) __picolibc_export;
+int     tcsetattr(int, int, const struct termios *) __picolibc_export;
+int     tcsetwinsize(int, const struct winsize *) __picolibc_export;
 
 _END_STD_C
 
